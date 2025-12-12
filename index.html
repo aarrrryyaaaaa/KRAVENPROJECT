@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATS Team Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+
+  <!-- Video Latar Belakang -->
+  <video autoplay muted loop id="bg-video">
+    <source src="https://assets.mixkit.co/videos/32960/32960-720.mp4" type="video/mp4">
+  </video>
+
+  <!-- Navbar Dynamic Island -->
+  <header class="dynamic-island">
+    <div class="island-content">
+      <span class="logo">ATS TEAM</span>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bagian Home -->
+  <section id="home" class="section home">
+    <div class="home-content">
+      <h2>Selamat Datang di ATS Team</h2>
+      <p>Kami adalah tim kreatif yang berfokus pada inovasi digital dengan sentuhan futuristik dan desain modern.</p>
+    </div>
+  </section>
+
+  <!-- Bagian About -->
+  <section id="about" class="section about">
+    <div class="about-content">
+      <iframe src="https://my.spline.design/genkubgreetingrobot-JvBJkRfAUmS1DFzyXPpG1grb/"
+              frameborder="0" class="about-robot"></iframe>
+      <div class="text">
+      <h2>Tentang Kami</h2>
+      <p>ATS Team adalah kolaborasi antara desainer dan pengembang muda yang berkomitmen menciptakan pengalaman digital luar biasa.</p>
+      
+      <div class="ultimate-typing">
+        <p>Tim kami terdiri dari: <span class="animated-text"></span><span class="cursor">|</span></p>
+      </div>
+      
+      <p class="team-description">
+        Dengan semangat kolaborasi dan inovasi, kami menggabungkan keahlian masing-masing anggota untuk menciptakan solusi digital yang tidak hanya fungsional tetapi juga memberikan pengalaman pengguna yang memukau. Setiap proyek adalah kesempatan bagi kami untuk mendorong batas kreativitas dan teknologi.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- Bagian Projects -->
+<section id="projects" class="section projects">
+  <h2>Showcase Kami</h2>
+
+  <div class="toggle-wrapper">
+    <!-- Input radio diletakkan SEBELUM konten -->
+    <input type="radio" name="toggle" id="toggle-project" checked>
+    <input type="radio" name="toggle" id="toggle-cert">
+    <input type="radio" name="toggle" id="toggle-skill">
+
+    <!-- Tombol -->
+    <div class="toggle-container">
+      <label for="toggle-project" class="toggle-btn">Project</label>
+      <label for="toggle-cert" class="toggle-btn">Sertifikat</label>
+      <label for="toggle-skill" class="toggle-btn">Skill</label>
+    </div>
+
+    <!-- Konten -->
+    <div class="toggle-content">
+      <!-- Project -->
+      <div class="content-panel project-content">
+        <div class="project-grid">
+          <div class="project-card iframe-card">
+            <h3>AI Chat Integration</h3>
+            <iframe src="https://lovable.dev/" loading="lazy"></iframe>
+          </div>
+          <div class="project-card iframe-card">
+            <h3>Desain 3D</h3>
+            <iframe src="https://app.spline.design/file/df4090fa-b937-47c0-8567-7d88a94cd908" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sertifikat -->
+      <div class="content-panel cert-content">
+        <div class="certificate-grid">
+          <img src="assets/s1.png" alt="Sertifikat 1">
+          <img src="assets/s2.png" alt="Sertifikat 2">
+          <img src="assets/s3.png" alt="Sertifikat 3">
+        </div>
+      </div>
+
+      <!-- Skill -->
+      <div class="content-panel skill-content">
+        <div class="skills-grid">
+          <div class="skill-item">HTML & CSS</div>
+          <div class="skill-item">JavaScript</div>
+          <div class="skill-item">Java</div>
+          <div class="skill-item">Python</div>
+          <div class="skill-item">UI/UX Design</div>
+          <div class="skill-item">MySQL Database</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Bagian Team -->
+  <section id="team" class="section team">
+    <h2>Anggota Tim</h2>
+    <div class="team-grid">
+      <a href="team1.html" class="member">
+        <img src="assets/satu.png" alt="Team Member 1">
+        <h3>Arya</h3>
+        <p>Frontend Developer</p>
+      </a>
+      <a href="team2.html" class="member">
+        <img src="assets/dua.png" alt="Team Member 2">
+        <h3>Tony</h3>
+        <p>UI/UX Designer</p>
+      </a>
+      <a href="team3.html" class="member">
+        <img src="assets/tengah.png" alt="Team Member 1">
+        <h3>ATS</h3>
+        <p>FULLSTACK</p>
+      </a>
+      <a href="team4.html" class="member">
+        <img src="assets/kanan.png" alt="Team Member 2">
+        <h3>Saputra</h3>
+        <p>Backend Developer</p>
+      </a>
+      <a href="team5.html" class="member">
+        <img src="assets/kiri.png" alt="Team Member 1">
+        <h3>Arya Tony</h3>
+        <p>QA Tester</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Bagian Contact -->
+  <section id="contact" class="section contact">
+    <h2>Hubungi Kami</h2>
+    <form class="contact-form">
+      <label>Nama Lengkap</label>
+      <input type="text" placeholder="Masukkan nama Anda" required>
+      <label>Email</label>
+      <input type="email" placeholder="Masukkan email aktif" required>
+      <label>Pesan</label>
+      <textarea rows="5" placeholder="Tuliskan pesan Anda..." required></textarea>
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </section>
+
+  <footer>© 2025 ATS Team. All Rights Reserved.</footer>
+</body>
+</html>

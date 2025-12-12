@@ -1,0 +1,750 @@
+/*RESET DASAR*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* STYLE DASAR BODY */
+body {
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* VIDEO LATAR BELAKANG */
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(30%);
+}
+
+/* DYNAMIC ISLAND NAVBAR */
+.dynamic-island {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 55px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 50px;
+  box-shadow: 0 0 25px rgba(88,211,255,0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s ease;
+  z-index: 1000;
+}
+
+/* expand + glow saat hover */
+.dynamic-island:hover {
+  width: 80%;
+  height: 70px;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 30px rgba(88,211,255,0.6),
+              0 0 60px rgba(255,88,184,0.4);
+  border: 1px solid rgba(88,211,255,0.3);
+}
+
+/* kontainer isi */
+.island-content {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s ease;
+}
+
+/* logo selalu tampak di tengah */
+.logo {
+  color: #58d3ff;
+  font-size: 1.2em;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.6s ease;
+  pointer-events: none;          /* biar kalo di klik ga ganggu nav */
+}
+
+/* nav di kanan, tapi sembunyi dulu */
+.island-content nav {
+  position: absolute;
+  right: 30px;
+  display: flex;
+  gap: 25px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.6s ease;
+}
+
+/* saat hover, logo geser kiri dan menu muncul kanan */
+.dynamic-island:hover .logo {
+  transform: translateX(-670px) scale(1.1);
+}
+.dynamic-island:hover .island-content nav {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* gaya link menu */
+.island-content nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+.island-content nav a:hover {
+  color: #58d3ff;
+  text-shadow: 0 0 10px #58d3ff, 0 0 25px #ff58b8;
+}
+
+/* SECTION DASAR */
+.section {
+  min-height: 100vh;
+  padding: 120px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 2.5em;
+  color: #58d3ff;
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+}
+
+/* Efek glow aktif saat hover pada judul section */
+.section h2:hover {
+  text-shadow: 0 0 15px #58d3ff, 0 0 25px #ff58b8, 0 0 35px #58ff8d;
+}
+
+/* HOME SECTION */
+.home-content { 
+  max-width: 700px; 
+}
+.home h2 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  white-space: nowrap;
+}
+.home p {
+  font-size: 1.3em;
+  line-height: 1.6;
+}
+
+/* ABOUT SECTION */
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.about-robot {
+  width: 50%;
+  height: 400px;
+  border-radius: 20px;
+}
+.about .text {
+  flex: 1;
+  text-align: left;
+  font-size: 1.2em;
+}
+
+/* Efek Mengetik untuk About Section */
+.ultimate-typing {
+  margin: 25px 0;
+  min-height: 60px;
+}
+
+.ultimate-typing p {
+  font-size: 1.3em;
+  color: #fff;
+}
+
+.animated-text {
+  color: #58d3ff;
+  font-weight: bold;
+}
+
+.animated-text::before {
+  content: "Frontend Developer";
+  animation: text-switch 25s infinite;
+}
+
+.cursor {
+  color: #58d3ff;
+  animation: blink-cursor 0.7s infinite;
+  margin-left: 2px;
+}
+
+@keyframes text-switch {
+  0%, 19% { content: "Frontend Developer"; }
+  20%, 39% { content: "UI/UX Designer"; }
+  40%, 59% { content: "Fullstack Developer"; }
+  60%, 79% { content: "Backend Developer"; }
+  80%, 99% { content: "Quality Assurance Tester"; }
+  100% { content: "Frontend Developer"; }
+}
+
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.team-description {
+  margin-top: 25px;
+  font-size: 1.1em;
+  line-height: 1.6;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 3px solid #58d3ff;
+}
+
+/* PROJECT SECTION */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+.project-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.project-card iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+}
+
+/* EFEK HOVER UNTUK PROJECT CARDS */
+.project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(88, 211, 255, 0.3);
+  background: rgba(255,255,255,0.15);
+  border: 2px solid #58d3ff;
+}
+
+/* Efek glow border saat hover */
+.project-card:hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(45deg, #58d3ff, #ff58b8, #58ff8d);
+  
+  /* Modern approach - bekerja di semua browser */
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Efek pada judul project saat hover */
+.project-card:hover h3 {
+  background: linear-gradient(45deg, #58d3ff, #ff58b8);
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+/* Efek pada iframe saat hover */
+.project-card:hover iframe {
+  filter: brightness(1.1);
+  transition: filter 0.3s ease;
+}
+
+/* SKILLS & PROJECT SHOWCASE */
+.skills-section { 
+  margin: 30px 0; 
+  text-align: left; 
+}
+.skills-section h3 {
+  color: #58d3ff;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+.skill-item {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+.project-showcase { 
+  margin: 30px 0; 
+  width: 100%; 
+}
+.project-showcase h3 {
+  color: #58d3ff;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+}
+.project-iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  border: none;
+}
+/* TOGGLE PROJECT SECTION */
+.toggle-wrapper {
+  width: 100%;
+  text-align: center;
+}
+
+/* Sembunyikan input radio */
+.toggle-wrapper input[type="radio"] {
+  display: none;
+}
+
+/* Tombol Toggle */
+.toggle-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.toggle-btn {
+  background: rgba(255,255,255,0.1);
+  padding: 10px 25px;
+  border-radius: 30px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 15px #58d3ff;
+}
+
+/* Efek tombol aktif */
+#toggle-project:checked ~ .toggle-container label[for="toggle-project"],
+#toggle-cert:checked ~ .toggle-container label[for="toggle-cert"],
+#toggle-skill:checked ~ .toggle-container label[for="toggle-skill"] {
+  background: linear-gradient(45deg, #58d3ff, #ff58b8);
+  color: #000;
+  box-shadow: 0 0 20px #58d3ff, 0 0 40px #ff58b8;
+}
+
+/* Sembunyikan semua konten */
+.toggle-content .content-panel {
+  display: none;
+}
+
+/* Tampilkan konten sesuai toggle aktif */
+#toggle-project:checked ~ .toggle-content .project-content {
+  display: block;
+}
+#toggle-cert:checked ~ .toggle-content .cert-content {
+  display: block;
+}
+#toggle-skill:checked ~ .toggle-content .skill-content {
+  display: block;
+}
+
+/* Sertifikat grid */
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.certificate-grid img {
+  width: 100%;
+  border-radius: 15px;
+  border: 2px solid #58d3ff;
+  box-shadow: 0 0 20px rgba(88,211,255,0.3);
+  transition: transform 0.3s;
+}
+.certificate-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* Animasi muncul halus */
+.content-panel {
+  animation: fadeIn 0.6s ease;
+}
+
+/* TEAM SECTION */
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.member {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  text-align: center;
+  width: 250px;
+  text-decoration: none;
+  color: #fff;
+  padding: 25px;
+  transition: 0.3s;
+}
+.member:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #58d3ff, 0 0 40px #ff58b8;
+}
+
+/*  Foto anggota tim  */
+.member img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+}
+
+/*  Nama dan deskripsi anggota  */
+.member h3 {
+  font-size: 1.5em;
+  margin: 15px 0 5px;
+}
+.member p {
+  font-size: 1.1em;
+}
+
+/* PROFILE PAGE (anggota tim)*/
+.profile-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 800px;
+  text-align: center;
+}
+.profile-card img {
+  width: 200px;
+  border-radius: 100%;
+  margin-bottom: 20px;
+}
+.profile-card h2 {
+  color: #58d3ff;
+  font-size: 2.5em;
+}
+.profile-card .role {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 1.4em;
+}
+.profile-card .desc {
+  font-size: 1.2em;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* CONTACT FORM */
+.contact-form {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  color: #58d3ff;
+  font-weight: bold;
+  text-align: left;
+  font-size: 1.2em;
+  margin-bottom: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-bottom: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 1.1em;
+}
+
+/* Tombol dengan efek glow aktif */
+.contact-form button {
+  background: #58d3ff;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  border-radius: 30px;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.4s;
+  font-size: 1.2em;
+}
+
+/* Glow aktif saat hover tombol */
+.contact-form button:hover {
+  background: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #58d3ff, 0 0 40px #ff58b8;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+  width: 100%;
+  font-size: 0.6em;
+}
+
+/* ANIMASI MASUK HALUS */
+body.fade-in { 
+  animation: fadeIn 1.2s ease-in-out; 
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tablet dan perangkat menengah (768px ke bawah) */
+@media (max-width: 768px) {
+  body { 
+    font-size: 16px; 
+  }
+
+  .section { 
+    padding: 100px 5%; 
+    min-height: auto;
+  }
+
+  .section h2 {
+    font-size: 2em;
+  }
+
+  /* Home Section */
+  .home h2 {
+    font-size: 2em;
+    white-space: normal;
+  }
+  
+  .home p {
+    font-size: 1.1em;
+  }
+
+  /* About Section */
+  .about-content { 
+    flex-direction: column; 
+    text-align: center;
+  }
+  
+  .about-robot { 
+    width: 100%; 
+    height: 300px; 
+  }
+  
+  .about .text {
+    text-align: center;
+    font-size: 1.1em;
+  }
+
+  .ultimate-typing p {
+    font-size: 1.1em;
+  }
+
+  .team-description {
+    font-size: 1em;
+    padding: 15px;
+  }
+
+  /* Project Section */
+  .project-grid { 
+    grid-template-columns: 1fr; 
+    gap: 20px;
+  }
+  
+  .project-card iframe { 
+    height: 300px; 
+  }
+
+  /* Team Section */
+  .team-grid {
+    gap: 20px;
+  }
+  
+  .member {
+    width: 200px;
+    padding: 20px;
+  }
+  
+  .member img {
+    height: 220px;
+  }
+
+  /* Dynamic Island */
+  .dynamic-island {
+    width: 160px;
+    height: 45px;
+  }
+  
+  .dynamic-island:hover {
+    width: 90%;
+    height: 60px;
+  }
+  
+  .dynamic-island:hover .logo {
+    transform: translateX(-90px) scale(1.05);
+  }
+  
+  .island-content nav {
+    gap: 15px;
+  }
+  
+  .island-content nav a {
+    font-size: 0.85em;
+  }
+
+  /* Profile Page */
+  .profile-card {
+    padding: 30px 20px;
+    margin: 0 10px;
+  }
+  
+  .profile-card img {
+    width: 150px;
+  }
+  
+  .profile-card h2 {
+    font-size: 2em;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    padding: 30px 20px;
+  }
+
+  /* Nonaktifkan efek hover berat di mobile */
+  .project-card:hover,
+  .member:hover { 
+    transform: none; 
+    box-shadow: none; 
+  }
+}
+
+/* Mobile kecil (480px ke bawah) */
+@media (max-width: 480px) {
+  .section { 
+    padding: 80px 5%; 
+  }
+
+  .section h2 {
+    font-size: 1.8em;
+  }
+
+  /* Home Section */
+  .home h2 { 
+    font-size: 1.8em; 
+  }
+
+  /* Project Section */
+  .project-grid { 
+    gap: 15px; 
+  }
+  
+  .project-card iframe {
+    height: 250px;
+  }
+
+  /* Team Section */
+  .team-grid {
+    gap: 15px;
+  }
+  
+  .member {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* Skills Grid */
+  .skills-grid { 
+    grid-template-columns: 1fr; 
+  }
+
+  /* Dynamic Island */
+  .dynamic-island {
+    width: 140px;
+    height: 40px;
+  }
+  
+  .dynamic-island:hover {
+    width: 95%;
+  }
+  
+  .island-content nav {
+    gap: 10px;
+  }
+  
+  .island-content nav a {
+    font-size: 0.8em;
+  }
+
+  /* Profile Page */
+  .profile-card {
+    padding: 20px 15px;
+  }
+  
+  .profile-card img {
+    width: 120px;
+  }
+  
+  .profile-card h2 {
+    font-size: 1.8em;
+  }
+  
+  .profile-card .role {
+    font-size: 1.2em;
+  }
+  
+  .profile-card .desc {
+    font-size: 1em;
+  }
+
+  /* Efek Mengetik */
+  .ultimate-typing p {
+    font-size: 1em;
+  }
+  
+  .animated-text::before {
+    animation-duration: 20s;
+  }
+}
